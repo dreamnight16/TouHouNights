@@ -104,7 +104,7 @@ SAST 游戏开发与设计组免试题 · 程序方向 · **选项二 选项 B�
 
 五关背景音乐采用东方 Project 原声曲目，音频位于 `Assets/Resources/Audio/stage1.mp3` 至 `stage5.mp3`，运行时本地加载。曲目的 archive.org 下载地址、文件名、字节数和 SHA-256 见 [music-sources.json](Assets/Resources/Audio/music-sources.json)；当前五个文件与记录逐项核对一致。曲目版权归原作者，本仓库不转授音频权利，再分发或商用前需向权利人确认授权。
 
-除字体采用 OFL 1.1、音频附来源记录外，仓库根目录没有 `LICENSE` 文件；代码未在 README 中重新授权。
+除字体采用 OFL 1.1、音频附来源记录外，仓库根目录没有 `LICENSE` 文件；代码未在 README 中重新授权。素材清单与限制见 [ATTRIBUTION.md](ATTRIBUTION.md)。
 
 ## 验证范围
 
