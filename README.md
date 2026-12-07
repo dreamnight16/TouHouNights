@@ -23,7 +23,7 @@ SAST 游戏开发与设计组免试题 · 程序方向 · **选项二 选项 B�
 
 ### 视觉与 token
 
-战斗 HUD、前端页、塔详情和暂停/结算的调色、字号、间距、描边与动效通过 `BattleUiTheme` / `TdTheme` 读取 `DndlTokens`；后者固定 DNDL 2.0.0 的 `system-dark` 映射，不复制网页 CSS，也不新增第二套颜色。面板是实心材质与 1.5px 描边，运行时 UI 不使用渐变、玻璃、模糊或内高光；`UiCorner.Diagonal` 只用于切角卡片，不是圆角。世界空间血条按血量在绿 / 黄 / 红间插值，用方形轨道，属于战斗读数而非 token 语义色。
+战斗 HUD、前端页、塔详情和暂停/结算的调色、字号、间距、描边与动效通过 `BattleUiTheme` / `TdTheme` 读取 `DndlTokens`。后者逐项固定 DNDL 2.0.0 `tokens.json` 的 `system-dark`：reference 20 色，以及 bg `#0B0918`、surface `#171327`、surface-2 `#211A37`、ink `#F6EEDB`、muted `#9690AA`、line `rgba(244,238,220,.17)`、line-strong `rgba(244,238,220,.38)`、primary `#4238FF`、secondary/danger `#FF5B7C`、success `#55E3B8`、warning/focus `#E4FF4F` 和 content 五色数组；没有复制网页 CSS，也没有为对比度手改上游值。UGUI 不能执行 CSS `clamp()`，字号取固定像素：display/title 采用 clamp 下限 70/40，section 采用 24–38；这是运行时选择，不是 token 的响应式原值。面板是实心材质与 1.5px 描边，运行时 UI 不使用渐变、玻璃、模糊或内高光；`UiCorner.Diagonal` 只用于切角卡片，不是圆角。世界空间血条按血量在绿 / 黄 / 红间插值，用方形轨道，属于战斗读数而非 token 语义色。
 
 ## 运行
 
@@ -132,7 +132,8 @@ SAST 游戏开发与设计组免试题 · 程序方向 · **选项二 选项 B�
 当前验证到代码级编译，没有执行 Unity Play Mode、Windows 构建或发布包启动。
 
 - 已执行：`git diff --check`；逐行核对 UI 改动；核对字体文件与五首音乐的字节数、SHA-256。
-- 已执行：`powershell -NoProfile -ExecutionPolicy Bypass -File tools/Compile-Check.ps1`。脚本使用 Unity 6000.5.9f1 自带的 Mono `csc`、netstandard 2.1 兼容引用与编辑器模板中的 UGUI/TMP 程序集，编译 `Assets/Scripts` 下全部 50 个 C# 文件；退出码 0，生成 179,200 字节程序集。脚本屏蔽既有的 CS0618 过时警告（`FindFirstObjectByType`），其他错误与警告为 0。这不是 Unity 构建。
+- 已执行：`powershell -NoProfile -ExecutionPolicy Bypass -File tools/Compile-Check.ps1`。脚本使用 Unity 6000.5.9f1 自带的 Mono `csc`、netstandard 2.1 兼容引用与编辑器模板中的 UGUI/TMP 程序集，编译 `Assets/Scripts` 下全部 50 个 C# 文件；退出码 0，生成 179,712 字节程序集。脚本屏蔽既有的 CS0618 过时警告（`FindFirstObjectByType`），其他错误与警告为 0。这不是 Unity 构建。
+- 已执行：`powershell -NoProfile -ExecutionPolicy Bypass -File tools/Check-DndlTokens.ps1`。脚本读取上游 `dreamnight-design/tokens.json` 与 `DndlTokens.cs`，逐项比对 20 个 reference 颜色、14 个 system 角色（含 line 的 RGB 与 alpha、引用别名）和 5 项 content 的顺序；退出码 0，输出 `TOKEN CHECK PASS`。上游路径不是本机默认布局时用 `-TokensPath` 指定。
 - 已修复：首次运行上述编译发现 `BattleUiRoot.cs` 三处引用不存在的 `BattleUiTheme.Motion.Normal`（`Motion` 只定义 `Fast/Base/Slow`），改为 `Motion.Base` 后编译通过。
 - 已执行：用 Edge 无头模式将 `docs/architecture.svg` 渲染为 1200×900 PNG 并检查版式；该图是源码结构图，不是运行截图。
 - 未执行：Unity Play Mode、Windows 构建、发布包启动、性能与兼容性测试、界面截图。本机启动 Unity 批处理构建时报告 `No valid Unity Editor license found`，`Builds/Logs/windows-submission-build.log` 记录返回码 198；没有生成 `Builds/Windows/`，也没有 `.reports/` 截图。

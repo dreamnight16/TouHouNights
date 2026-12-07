@@ -70,9 +70,9 @@ namespace TowerDefense.UI
         public const int Tiny = DndlTokens.Type.Meta;
         public const int Small = DndlTokens.Type.Label;
         public const int Body = DndlTokens.Type.Body;
-        public const int Big = DndlTokens.Type.SectionTight;
-        public const int Huge = DndlTokens.Type.Section;
-        public const int GradeSize = DndlTokens.Type.Display;
+        public const int Big = DndlTokens.Type.SectionMin;
+        public const int Huge = DndlTokens.Type.SectionMax;
+        public const int GradeSize = DndlTokens.Type.DisplayMin;
 
         public static class Sem
         {

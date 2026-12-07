@@ -41,11 +41,10 @@ namespace TowerDefense.UI
 
         public static class Type
         {
-            public const int Display = DndlTokens.Type.Display;
-            public const int Hero = 56;
-            public const int Big = DndlTokens.Type.Title;
-            public const int Title = DndlTokens.Type.SectionTight;
-            public const int Heading = DndlTokens.Type.SectionTight;
+            public const int Display = DndlTokens.Type.DisplayMin;
+            public const int Big = DndlTokens.Type.TitleMin;
+            public const int Title = DndlTokens.Type.SectionMin;
+            public const int Heading = DndlTokens.Type.SectionMin;
             public const int Body = DndlTokens.Type.Body;
             public const int Small = DndlTokens.Type.Label;
             public const int Micro = DndlTokens.Type.Meta;

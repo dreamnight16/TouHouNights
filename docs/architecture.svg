@@ -1,53 +1,53 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-labelledby="archTitle archDesc">
   <title id="archTitle">东方阵符录运行时架构与数据流</title>
   <desc id="archDesc">Unity 启动入口、GameManager、地图与波次系统、前端和战斗界面、DNDL 2.0 token，以及未在本机执行的构建与截图验收链。</desc>
-  <rect width="1200" height="900" fill="#08080F"/>
+  <rect width="1200" height="900" fill="#0B0918"/>
   <g font-family="'Noto Sans SC','Microsoft YaHei','Segoe UI',sans-serif">
     <text x="56" y="62" fill="#F6EEDB" font-size="30" font-weight="700">东方阵符录 / 运行时结构</text>
     <text x="56" y="92" fill="#9690AA" font-size="14">Unity 6000.5.9f1 · UGUI + TextMeshPro · DNDL 2.0.0 system-dark</text>
     <g transform="translate(876,42)">
-      <rect width="268" height="34" fill="none" stroke="#F6EEDB" stroke-opacity=".28"/>
+      <rect width="268" height="34" fill="none" stroke="#F4EEDC" stroke-opacity=".38"/>
       <text x="134" y="22" fill="#F6EEDB" font-size="13" text-anchor="middle">架构图，不是运行截图</text>
     </g>
-    <line x1="56" y1="118" x2="1144" y2="118" stroke="#F6EEDB" stroke-opacity=".22"/>
+    <line x1="56" y1="118" x2="1144" y2="118" stroke="#F4EEDC" stroke-opacity=".17"/>
 
     <text x="56" y="150" fill="#9690AA" font-size="12" letter-spacing="2">启动与模拟</text>
     <text x="636" y="150" fill="#9690AA" font-size="12" letter-spacing="2">界面与对象</text>
 
-    <rect x="56" y="170" width="540" height="64" fill="#0F0D1C" stroke="#3B2BFF" stroke-width="2"/>
+    <rect x="56" y="170" width="540" height="64" fill="#171327" stroke="#4238FF" stroke-width="2"/>
     <text x="76" y="196" fill="#F6EEDB" font-size="17" font-weight="700">GameBootstrap</text>
     <text x="76" y="219" fill="#9690AA" font-size="13">Bootstrap.unity 入口：创建相机、地图、GameManager 与界面</text>
 
-    <rect x="56" y="266" width="540" height="90" fill="#0F0D1C" stroke="#F6EEDB" stroke-opacity=".28"/>
+    <rect x="56" y="266" width="540" height="90" fill="#171327" stroke="#F4EEDC" stroke-opacity=".38"/>
     <text x="76" y="294" fill="#F6EEDB" font-size="17" font-weight="700">GameManager</text>
     <text x="76" y="317" fill="#9690AA" font-size="13">战役/练习状态、灵力、生命、倍速、暂停、索敌、结算</text>
     <text x="76" y="338" fill="#9690AA" font-size="13">波次推进、塔与敌人的生命周期都从这里调度</text>
 
-    <rect x="56" y="396" width="260" height="92" fill="#1B1730" stroke="#F6EEDB" stroke-opacity=".22"/>
+    <rect x="56" y="396" width="260" height="92" fill="#211A37" stroke="#F4EEDC" stroke-opacity=".17"/>
     <text x="74" y="422" fill="#F6EEDB" font-size="15" font-weight="700">GameConfig / Definitions</text>
     <text x="74" y="445" fill="#9690AA" font-size="12">五种塔、敌人、关卡与评分</text>
     <text x="74" y="464" fill="#9690AA" font-size="12">数值的唯一来源</text>
 
-    <rect x="336" y="396" width="260" height="92" fill="#1B1730" stroke="#F6EEDB" stroke-opacity=".22"/>
+    <rect x="336" y="396" width="260" height="92" fill="#211A37" stroke="#F4EEDC" stroke-opacity=".17"/>
     <text x="354" y="422" fill="#F6EEDB" font-size="15" font-weight="700">MapSystem</text>
     <text x="354" y="445" fill="#9690AA" font-size="12">道路格组成四邻接图</text>
     <text x="354" y="464" fill="#9690AA" font-size="12">BFS 生成到基地的距离场</text>
 
-    <rect x="56" y="524" width="260" height="92" fill="#1B1730" stroke="#F6EEDB" stroke-opacity=".22"/>
+    <rect x="56" y="524" width="260" height="92" fill="#211A37" stroke="#F4EEDC" stroke-opacity=".17"/>
     <text x="74" y="550" fill="#F6EEDB" font-size="15" font-weight="700">WaveSpawner</text>
     <text x="74" y="573" fill="#9690AA" font-size="12">协程安排刷怪、清场与下一关</text>
     <text x="74" y="592" fill="#9690AA" font-size="12">向 HUD 暴露阶段文本与计数</text>
 
-    <rect x="336" y="524" width="260" height="92" fill="#1B1730" stroke="#F6EEDB" stroke-opacity=".22"/>
+    <rect x="336" y="524" width="260" height="92" fill="#211A37" stroke="#F4EEDC" stroke-opacity=".17"/>
     <text x="354" y="550" fill="#F6EEDB" font-size="15" font-weight="700">TowerPlacer</text>
     <text x="354" y="573" fill="#9690AA" font-size="12">格点命中、预览、放置与选中</text>
     <text x="354" y="592" fill="#9690AA" font-size="12">撤退和符卡入口在塔详情中</text>
 
-    <rect x="56" y="652" width="540" height="58" fill="#1B1730" stroke="#F6EEDB" stroke-opacity=".22"/>
+    <rect x="56" y="652" width="540" height="58" fill="#211A37" stroke="#F4EEDC" stroke-opacity=".17"/>
     <text x="74" y="676" fill="#F6EEDB" font-size="15" font-weight="700">BattleMusic</text>
     <text x="74" y="697" fill="#9690AA" font-size="12">本地五首曲目、切曲与淡入淡出，暂停菜单可静音</text>
 
-    <rect x="636" y="170" width="246" height="150" fill="#0F0D1C" stroke="#F6EEDB" stroke-opacity=".28"/>
+    <rect x="636" y="170" width="246" height="150" fill="#171327" stroke="#F4EEDC" stroke-opacity=".38"/>
     <text x="654" y="196" fill="#F6EEDB" font-size="16" font-weight="700">FrontEndUi</text>
     <text x="654" y="219" fill="#9690AA" font-size="12">标题页 · 练习 · 音乐盒 · 设置</text>
     <text x="654" y="240" fill="#9690AA" font-size="12">五个菜单对象、五关练习行</text>
@@ -55,7 +55,7 @@
     <text x="654" y="282" fill="#9690AA" font-size="12">窄屏重排为 720×1120</text>
     <text x="654" y="303" fill="#9690AA" font-size="12">不直接持有战斗状态</text>
 
-    <rect x="898" y="170" width="246" height="150" fill="#0F0D1C" stroke="#F6EEDB" stroke-opacity=".28"/>
+    <rect x="898" y="170" width="246" height="150" fill="#171327" stroke="#F4EEDC" stroke-opacity=".38"/>
     <text x="916" y="196" fill="#F6EEDB" font-size="16" font-weight="700">BattleUiRoot</text>
     <text x="916" y="219" fill="#9690AA" font-size="12">HUD · 出阵手牌 · 敌方情报</text>
     <text x="916" y="240" fill="#9690AA" font-size="12">塔详情 · 弹幕 · 暂停 · 结算</text>
@@ -63,18 +63,18 @@
     <text x="916" y="282" fill="#9690AA" font-size="12">按帧读取 GameManager 状态</text>
     <text x="916" y="303" fill="#9690AA" font-size="12">不修改战斗数值</text>
 
-    <rect x="636" y="370" width="508" height="94" fill="#1B1730" stroke="#F6EEDB" stroke-opacity=".22"/>
+    <rect x="636" y="370" width="508" height="94" fill="#211A37" stroke="#F4EEDC" stroke-opacity=".17"/>
     <text x="654" y="396" fill="#F6EEDB" font-size="16" font-weight="700">UiKit / UiPanel / UiText / UiHalo / UiMotion</text>
     <text x="654" y="419" fill="#9690AA" font-size="12">实心面板、1.5 描边、切角矩形、文字层级与一次性入场动效</text>
     <text x="654" y="440" fill="#9690AA" font-size="12">不使用渐变、玻璃、模糊、内高光；选中态以描边和高度变化表达</text>
 
-    <rect x="636" y="500" width="508" height="104" fill="#1B1730" stroke="#F6EEDB" stroke-opacity=".22"/>
+    <rect x="636" y="500" width="508" height="104" fill="#211A37" stroke="#F4EEDC" stroke-opacity=".17"/>
     <text x="654" y="526" fill="#F6EEDB" font-size="16" font-weight="700">BattleUiTheme / TdTheme</text>
     <text x="654" y="549" fill="#9690AA" font-size="12">兼容层：把旧颜色/字号/间距/动效名映射到 token，不新增第二套值</text>
     <text x="654" y="570" fill="#9690AA" font-size="12">DndlTokens 固定 2.0.0，system-dark；颜色、字号、间距、边缘、动效均取常量</text>
     <text x="654" y="591" fill="#9690AA" font-size="12">图元圆角已从运行时 UI 移除；世界空间血条改为方形</text>
 
-    <g stroke="#F6EEDB" stroke-opacity=".45" fill="none">
+    <g stroke="#F4EEDC" stroke-opacity=".38" fill="none">
       <path d="M326 234 L326 262" marker-end="url(#arrowInk)"/>
       <path d="M326 356 L326 380 L186 380 L186 392" marker-end="url(#arrowInk)"/>
       <path d="M326 356 L326 380 L466 380 L466 392" marker-end="url(#arrowInk)"/>
@@ -90,15 +90,15 @@
     <text x="802" y="338" fill="#9690AA" font-size="11">控件</text>
     <text x="900" y="486" fill="#9690AA" font-size="11">token 常量</text>
 
-    <line x1="56" y1="744" x2="1144" y2="744" stroke="#F6EEDB" stroke-opacity=".22"/>
+    <line x1="56" y1="744" x2="1144" y2="744" stroke="#F4EEDC" stroke-opacity=".17"/>
     <text x="56" y="770" fill="#F6EEDB" font-size="16" font-weight="700">构建与验收</text>
     <text x="172" y="770" fill="#FF5B7C" font-size="12">本机 Unity 许可证不可用，以下步骤未执行</text>
 
-    <rect x="56" y="784" width="520" height="62" fill="#0F0D1C" stroke="#F6EEDB" stroke-opacity=".22"/>
+    <rect x="56" y="784" width="520" height="62" fill="#171327" stroke="#F4EEDC" stroke-opacity=".17"/>
     <text x="74" y="808" fill="#F6EEDB" font-size="14" font-weight="700">tools/Build-Windows.ps1 → SubmissionBuild.BuildWindows</text>
     <text x="74" y="831" fill="#9690AA" font-size="12">独立构建副本，输出 Builds/Windows；不是当前工程内的已运行结果</text>
 
-    <rect x="624" y="784" width="520" height="62" fill="#0F0D1C" stroke="#F6EEDB" stroke-opacity=".22"/>
+    <rect x="624" y="784" width="520" height="62" fill="#171327" stroke="#F4EEDC" stroke-opacity=".17"/>
     <text x="642" y="808" fill="#F6EEDB" font-size="14" font-weight="700">BattleUiPlayVerification.cs → .reports/*.png</text>
     <text x="642" y="831" fill="#9690AA" font-size="12">标题/战斗/暂停/塔详情 9 张截图；本机没有生成任何截图</text>
 
@@ -106,7 +106,7 @@
   </g>
   <defs>
     <marker id="arrowInk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#F6EEDB" fill-opacity=".55"/>
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#F4EEDC" fill-opacity=".38"/>
     </marker>
   </defs>
 </svg>
