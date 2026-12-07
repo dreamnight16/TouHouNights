@@ -26,6 +26,8 @@ SAST 游戏开发与设计组免试题 · 程序方向 · **选项二 选项 B�
 
 安装同版本 Unity 的 Windows Build Support（Mono），在项目根目录执行 `powershell -ExecutionPolicy Bypass -File tools/Build-Windows.ps1`，输出为 `Builds/Windows/`。脚本在独立构建副本中使用编辑器自带的 UGUI/TMP 源码，绕过本机已复现的包管理器解析错误；不会将缓存或临时 Vendor 源码加入提交工程。正常包解析环境也可使用 Unity 菜单 `Tools > Tower Defense > Build Windows Submission`。
 
+本次代码审查没有执行上述构建流程，构建结果与发布包均未复验。
+
 ## 操作
 
 | 操作 | 作用 |
@@ -44,6 +46,8 @@ SAST 游戏开发与设计组免试题 · 程序方向 · **选项二 选项 B�
 | `Esc` | 战斗中取消已选塔；暂停时继续；前端子页返回标题页 |
 
 撤退与 BOOM 通过塔详情按钮操作，没有独立键盘快捷键。暂停菜单可切换音乐、重新开始或返回标题；设置页可调整音量、镜头效果及全屏状态。
+
+暂停或结算期间，敌人、塔和弹体的战斗更新停止；暂停菜单和界面仍可操作。
 
 ## 五种塔
 
@@ -98,4 +102,16 @@ SAST 游戏开发与设计组免试题 · 程序方向 · **选项二 选项 B�
 
 中文字体为随工程提供的 **Noto Sans CJK SC**，位于 `Assets/Resources/Fonts/NotoSansCJKsc-Regular.otf`，采用 **SIL Open Font License 1.1**；来源与许可见 [字体说明](Assets/Resources/Fonts/README.txt) 和 [LICENSE.txt](Assets/Resources/Fonts/LICENSE.txt)。
 
-五关背景音乐采用东方 Project 曲目，音频位于 `Assets/Resources/Audio/stage1.mp3` 至 `stage5.mp3`，运行时本地加载。曲目下载来源和 SHA-256 见 [music-sources.json](Assets/Resources/Audio/music-sources.json)。
+五关背景音乐采用东方 Project 原声曲目，音频位于 `Assets/Resources/Audio/stage1.mp3` 至 `stage5.mp3`，运行时本地加载。曲目的 archive.org 下载地址、文件名、字节数和 SHA-256 见 [music-sources.json](Assets/Resources/Audio/music-sources.json)；当前五个文件与记录逐项核对一致。曲目版权归原作者，本仓库不转授音频权利，再分发或商用前需向权利人确认授权。
+
+除字体采用 OFL 1.1、音频附来源记录外，仓库根目录没有 `LICENSE` 文件；代码未在 README 中重新授权。
+
+## 验证范围
+
+本次改动只做了 C# 代码级审查与静态检查：
+
+- 已执行：`git diff --check`；逐行核对四个脚本的改动；核对字体文件与五首音乐的字节数、SHA-256。
+- 已执行：使用 Unity 安装内附的 Roslyn `csc` 与 Unity 6000.5.9f1 程序集编译 `Assets/Scripts` 下全部 49 个 C# 文件，退出码 0；只有 3 条既有 `FindFirstObjectByType` 过时警告，位于未改动的 `BattleMusic.cs`。这不是 Unity 构建。
+- 未执行：Unity 6000.5.9f1 的 Play Mode、Windows 构建、发布包启动、性能与兼容性测试。
+
+暂停/结算冻结和阶段计时的运行时行为需要在 Unity 编辑器中复验；静态 diff 不能替代 Play Mode 或构建结果。

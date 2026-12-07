@@ -131,6 +131,10 @@ namespace TowerDefense.Actors
 
         private void Update()
         {
+            // 暂停与结算时 Time.deltaTime 为 0，但近距离弹体仍会结算命中。
+            var game = GameManager.Instance;
+            if (game == null || game.IsPaused || game.State != GameState.Running) return;
+
             if (_fading)
             {
                 UpdateFade();

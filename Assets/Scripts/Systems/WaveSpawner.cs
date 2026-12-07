@@ -90,6 +90,9 @@ namespace TowerDefense.Systems
                 OnRoundStart?.Invoke(i, round.Title, round.Eng);
                 yield return new WaitForSeconds(GameConfig.RoundIntroDelay); // 横幅停留，期间仍可放塔
 
+                // 横幅结束后才把阶段计时归零，PhaseText 的“下一波”与实际刷怪对齐。
+                _startedAt = Time.time;
+
                 foreach (var entry in round.Entries)
                 {
                     StartCoroutine(SpawnEntryRoutine(entry, i));

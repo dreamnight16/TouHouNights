@@ -170,6 +170,10 @@ namespace TowerDefense.Actors
 
         private void Update()
         {
+            // 暂停与结算时 Time.deltaTime 为 0，但开火判定仍会执行。
+            var game = GameManager.Instance;
+            if (game == null || game.IsPaused || game.State != GameState.Running) return;
+
             AnimateVisual();
 
             _boomCooldown = Mathf.Max(0f, _boomCooldown - Time.deltaTime);

@@ -247,6 +247,10 @@ namespace TowerDefense.Actors
         {
             if (!IsAlive || _path == null || _path.Length == 0) return;
 
+            // 暂停与结算时 Time.deltaTime 为 0，但 Update 仍会进入攻击分支。
+            var game = GameManager.Instance;
+            if (game == null || game.IsPaused || game.State != GameState.Running) return;
+
             AnimateVisual();
             TickSlow();
             MoveTowardsNextWaypoint();
