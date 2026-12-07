@@ -23,7 +23,7 @@ namespace TowerDefense.UI
             public UiText Cost;
             public UiText State;
             public RectTransform Rect;
-            /// <summary>选中时亮起的辉光。</summary>
+            /// <summary>选中时的强调描边。</summary>
             public UiHalo Halo;
             public Vector2 RestPosition;
             /// <summary>可以开始落位的时间（unscaled）。错峰用，见 <c>AnimateHand</c>。</summary>
@@ -201,10 +201,9 @@ namespace TowerDefense.UI
             if (_alert == null) return;
             if (_alertRoutine != null) StopCoroutine(_alertRoutine);
 
-            // 背景保持暗色，描边与辉光随事件色变化。
+            // 背景保持暗色，1.5px 描边随事件色变化；不使用辉光。
             _alertPanel.Flat(BattleUiTheme.Deepen(accent, .90f))
-                       .Border(BattleUiTheme.WithAlpha(accent, .55f), BattleUiTheme.Border)
-                       .Glow(BattleUiTheme.WithAlpha(accent, .26f), 22f);
+                       .Border(BattleUiTheme.WithAlpha(accent, .55f), BattleUiTheme.Border);
 
             // 警戒条纹仅用于强敌预警。
             if (_alertStripes != null)
@@ -218,7 +217,7 @@ namespace TowerDefense.UI
             _alertSub.content = sub;
             _alertSub.color = BattleUiTheme.WithAlpha(accent, .90f);
             _alert.SetActive(true);
-            UiEntrance.Play((RectTransform)_alert.transform, Vector2.down * 12f, 0f, BattleUiTheme.Motion.Normal);
+            UiEntrance.Play((RectTransform)_alert.transform, Vector2.down * 12f, 0f, BattleUiTheme.Motion.Base);
             _alertRoutine = StartCoroutine(HideAlertAfter(duration));
         }
 
@@ -229,9 +228,9 @@ namespace TowerDefense.UI
             var group = _alert.GetComponent<CanvasGroup>();
             if (group != null)
             {
-                for (float t = 0f; t < BattleUiTheme.Motion.Normal; t += Time.unscaledDeltaTime)
+                for (float t = 0f; t < BattleUiTheme.Motion.Base; t += Time.unscaledDeltaTime)
                 {
-                    group.alpha = 1f - Mathf.Clamp01(t / BattleUiTheme.Motion.Normal);
+                    group.alpha = 1f - Mathf.Clamp01(t / BattleUiTheme.Motion.Base);
                     yield return null;
                 }
                 group.alpha = 0f;
@@ -323,11 +322,11 @@ namespace TowerDefense.UI
             RefreshBarrage();
         }
 
-        /// <summary>就绪时显示绯色按钮，充能时使用暗底与灰字。</summary>
+        /// <summary>就绪时显示蓝色实心按钮，充能时使用暗底与灰字。</summary>
         private void RefreshBarrage()
         {
             int state = _game.CanBarrage ? 1 : 0;
-            // 持续同步辉光目标；面板网格只在状态变化时更新。
+            // 持续同步强调描边；面板网格只在状态变化时更新。
             if (_barrageHalo != null) _barrageHalo.Set(state == 1);
 
             if (_barrageState != state)
@@ -335,18 +334,16 @@ namespace TowerDefense.UI
                 _barrageState = state;
                 if (state == 1)
                 {
-                    _barragePanel.Flat(BattleUiTheme.Scarlet)
-                                 .Border(BattleUiTheme.Lift(BattleUiTheme.Scarlet, .45f), BattleUiTheme.Border)
-                                 .Glow(BattleUiTheme.GlowScarlet, 10f);
+                    _barragePanel.Flat(BattleUiTheme.Action)
+                                 .Border(BattleUiTheme.EdgeStrong, BattleUiTheme.Border);
                 }
                 else
                 {
                     _barragePanel.Flat(BattleUiTheme.Char)
-                                 .Border(BattleUiTheme.WithAlpha(BattleUiTheme.Bone, .09f), BattleUiTheme.Border)
-                                 .Glow(Color.clear, 0f);
+                                 .Border(BattleUiTheme.WithAlpha(BattleUiTheme.Bone, .09f), BattleUiTheme.Border);
                 }
                 _barrageLabel.content = state == 1 ? "E  发动" : "充能中";
-                _barrageLabel.color = state == 1 ? BattleUiTheme.Ink : BattleUiTheme.Ash;
+                _barrageLabel.color = state == 1 ? DndlTokens.System.OnPrimary : BattleUiTheme.Ash;
             }
         }
         private void RefreshHand()
@@ -430,7 +427,7 @@ namespace TowerDefense.UI
         /// </summary>
         private static void ApplyCardVisualState(DeployCard card, bool selected, bool allowed)
         {
-            // 不可部署时选中状态仍可能变化，辉光需要在提前返回前同步。
+            // 不可部署时选中状态仍可能变化，强调描边需要在提前返回前同步。
             card.Halo.Set(selected);
 
             int state = !allowed ? 0 : (selected ? 2 : 1);
@@ -440,22 +437,19 @@ namespace TowerDefense.UI
             switch (state)
             {
                 case 2:
-                    // 动态外辉光由 UiHalo 处理，这里只设置固定的贴边辉光。
+                    // 动态强调由 UiHalo 处理，这里只设置固定的 1.5px 描边。
                     card.Panel.Flat(BattleUiTheme.Stone)
-                              .Border(BattleUiTheme.Scarlet, BattleUiTheme.Border)
-                              .Glow(BattleUiTheme.GlowScarlet, 9f);
+                              .Border(BattleUiTheme.Scarlet, BattleUiTheme.Border);
                     break;
 
                 case 1:
                     card.Panel.Flat(BattleUiTheme.Slate)
-                              .Border(BattleUiTheme.Edge, BattleUiTheme.Border)
-                              .Glow(Color.clear, 0f);
+                              .Border(BattleUiTheme.Edge, BattleUiTheme.Border);
                     break;
 
                 default:
                     card.Panel.Flat(BattleUiTheme.Char)
-                              .Border(BattleUiTheme.WithAlpha(BattleUiTheme.Bone, .07f), BattleUiTheme.Border)
-                              .Glow(Color.clear, 0f);
+                              .Border(BattleUiTheme.WithAlpha(BattleUiTheme.Bone, .07f), BattleUiTheme.Border);
                     break;
             }
         }
@@ -482,19 +476,17 @@ namespace TowerDefense.UI
                 _boomState = state;
                 if (state == 2)
                 {
-                    _boomPanel.Flat(BattleUiTheme.Scarlet)
-                              .Border(BattleUiTheme.Lift(BattleUiTheme.Scarlet, .45f), BattleUiTheme.Border)
-                              .Glow(BattleUiTheme.GlowScarlet, 14f);
+                    _boomPanel.Flat(BattleUiTheme.Action)
+                              .Border(BattleUiTheme.EdgeStrong, BattleUiTheme.Border);
                     _dossierBoom.color = BattleUiTheme.Scarlet;
                 }
                 else
                 {
                     _boomPanel.Flat(state == 1 ? BattleUiTheme.Stone : BattleUiTheme.Char)
-                              .Border(state == 1 ? BattleUiTheme.EdgeStrong : BattleUiTheme.WithAlpha(BattleUiTheme.Bone, .09f), BattleUiTheme.Border)
-                              .Glow(Color.clear, 0f);
+                              .Border(state == 1 ? BattleUiTheme.EdgeStrong : BattleUiTheme.WithAlpha(BattleUiTheme.Bone, .09f), BattleUiTheme.Border);
                     _dossierBoom.color = state == 1 ? BattleUiTheme.Bone : BattleUiTheme.Ash;
                 }
-                _boomText.color = state == 2 ? BattleUiTheme.Ink : state == 1 ? BattleUiTheme.Bone : BattleUiTheme.Ash;
+                _boomText.color = state == 2 ? DndlTokens.System.OnPrimary : state == 1 ? BattleUiTheme.Bone : BattleUiTheme.Ash;
             }
         }
         private void RefreshScreens()

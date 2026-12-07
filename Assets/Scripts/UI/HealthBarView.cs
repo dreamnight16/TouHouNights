@@ -43,7 +43,7 @@ namespace TowerDefense.UI
             var bg = new GameObject("Background");
             bg.transform.SetParent(transform, false);
             var bgSr = bg.AddComponent<SpriteRenderer>();
-            bgSr.sprite = SpriteFactory.RoundedSquare(1f, 0.30f, new Color(0f, 0f, 0f, 0.78f));
+            bgSr.sprite = SpriteFactory.Square(1f, new Color(0f, 0f, 0f, 0.78f));
             bgSr.sortingOrder = WorldArt.LayerBar;
             bg.transform.localScale = new Vector3(width, height, 1f);
 
@@ -51,7 +51,7 @@ namespace TowerDefense.UI
             var delayed = new GameObject("Delayed");
             delayed.transform.SetParent(transform, false);
             var delayedSr = delayed.AddComponent<SpriteRenderer>();
-            delayedSr.sprite = SpriteFactory.RoundedSquare(1f, 0.30f, new Color(0.85f, 0.88f, 0.92f, 0.55f));
+            delayedSr.sprite = SpriteFactory.Square(1f, new Color(0.85f, 0.88f, 0.92f, 0.55f));
             delayedSr.sortingOrder = WorldArt.LayerBar + 1;
             _delayed = delayed.transform;
 
@@ -59,7 +59,7 @@ namespace TowerDefense.UI
             var fill = new GameObject("Fill");
             fill.transform.SetParent(transform, false);
             var fillSr = fill.AddComponent<SpriteRenderer>();
-            fillSr.sprite = SpriteFactory.RoundedSquare(1f, 0.30f, Color.white);
+            fillSr.sprite = SpriteFactory.Square(1f, Color.white);
             fillSr.sortingOrder = WorldArt.LayerBar + 2;
             _fill = fill.transform;
             _fillSr = fillSr;

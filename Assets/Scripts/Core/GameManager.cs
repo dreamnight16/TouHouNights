@@ -151,14 +151,10 @@ namespace TowerDefense.Core
             cam.transform.position = GameConfig.CameraPosition;
             cam.transform.LookAt(GameConfig.CameraLookAt);
 
-            // 屏幕震动和 UI 背景模糊采样。
+            // 屏幕震动和相机漂移；UI 不采样背景模糊。
             if (cam.GetComponent<ScreenShake>() == null)
             {
                 cam.gameObject.AddComponent<ScreenShake>();
-            }
-            if (cam.GetComponent<ScreenBlurFx>() == null)
-            {
-                cam.gameObject.AddComponent<ScreenBlurFx>();
             }
             // 漂移只改旋转，避免与修改位置的 ScreenShake 冲突。
             if (cam.GetComponent<CameraDrift>() == null)

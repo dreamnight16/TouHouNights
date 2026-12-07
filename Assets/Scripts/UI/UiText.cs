@@ -103,16 +103,6 @@ namespace TowerDefense.UI
             }
         }
 
-        /// <summary>设置纵向顶点渐变；legacy Text 分支忽略此设置。</summary>
-        internal void SetVerticalGradient(Color top, Color bottom)
-        {
-            if (_tmp != null)
-            {
-                _tmp.enableVertexGradient = true;
-                _tmp.colorGradient = new VertexGradient(top, top, bottom, bottom);
-            }
-        }
-
         /// <summary>切换字体资产（TMP 特性；legacy 回退时忽略）。</summary>
         internal void SetFont(TMP_FontAsset asset)
         {

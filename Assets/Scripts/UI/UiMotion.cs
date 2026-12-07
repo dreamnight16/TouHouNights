@@ -5,8 +5,9 @@ using UnityEngine.UI;
 namespace TowerDefense.UI
 {
     /// <summary>
-    /// 按钮的悬停、按下和聚焦反馈。高亮层复制 UiPanel 的几何，
-    /// 通过 CanvasRenderer alpha 淡入淡出，避免逐帧修改顶点色并重建网格。
+    /// Hover, press and focus feedback. The highlight is a border-only UiPanel
+    /// that copies the source corners and fades through CanvasRenderer alpha;
+    /// no glow ring and no per-frame mesh rebuild.
     /// </summary>
     public sealed class UiMotion : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler,
         IPointerDownHandler, IPointerUpHandler, ISelectHandler, IDeselectHandler
@@ -18,10 +19,7 @@ namespace TowerDefense.UI
         private bool _hover, _pressed, _focused;
         private float _value;
 
-        /// <summary>
-        /// 添加交互反馈，高亮层复制同一对象上 UiPanel 的四角形状。
-        /// </summary>
-        /// <param name="accent">高亮描边与外辉光的颜色，默认使用骨白强调边。</param>
+        /// <summary>Add interaction feedback; the highlight border copies the source geometry.</summary>
         public static UiMotion Attach(Selectable control, Color? accent = null)
         {
             var motion = control.gameObject.AddComponent<UiMotion>();
@@ -35,21 +33,13 @@ namespace TowerDefense.UI
             var source = control.GetComponent<UiPanel>();
             var highlight = UiKit.Surface(control.transform, "Highlight", UiSurfaceKind.Veil);
 
-            if (source != null)
-            {
-                highlight.Corners(source.CornerMode, source.CornerSize, source.IsRounded);
-            }
+            if (source != null) highlight.Corners(source.CornerMode, source.CornerSize);
 
-            highlight.Flat(Color.clear)
-                     .Border(accent, BattleUiTheme.Border)
-                     .Rim(Color.clear, 0f)
-                     .Foot(Color.clear, 0f)
-                     .Glow(BattleUiTheme.WithAlpha(accent, accent.a * .5f), 11f);
+            highlight.Flat(Color.clear).Border(accent, BattleUiTheme.Border);
 
             UiKit.Stretch((RectTransform)highlight.transform);
             highlight.raycastTarget = false;
 
-            // 高亮层放在文字下方，避免覆盖内容。
             highlight.transform.SetSiblingIndex(Mathf.Min(1, control.transform.childCount - 1));
             highlight.canvasRenderer.SetAlpha(0f);
             return highlight;

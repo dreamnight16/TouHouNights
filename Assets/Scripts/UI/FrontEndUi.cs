@@ -54,9 +54,9 @@ namespace TowerDefense.UI
             _home = Page("Home");
             var p = _home.transform;
 
-            // 用背景色圆盘覆盖月盘一部分，形成月牙。
+            // 低透明度实色圆盘做月盘底，再用背景色圆盘切出月牙；不使用径向辉光。
             var halo = Deco(p, "MoonHalo", BattleUiTheme.WithAlpha(BattleUiTheme.Bone, .07f), 880, -8, 340, 340);
-            halo.sprite = SpriteFactory.Glow(1f, Color.white);
+            halo.sprite = SpriteFactory.Circle(.5f, Color.white);
             var moon = Deco(p, "Moon", BattleUiTheme.WithAlpha(BattleUiTheme.Bone, .26f), 952, 62, 196, 196);
             moon.sprite = SpriteFactory.Circle(.5f, Color.white);
             var carve = Deco(p, "MoonCarve", BattleUiTheme.Ink, 1004, 34, 196, 196);

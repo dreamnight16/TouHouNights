@@ -40,11 +40,11 @@ namespace TowerDefense.UI
             if (transform.Find(name) is RectTransform rect) UiEntrance.Play(rect, from, delay);
         }
 
-        /// <summary>顶底渐变遮罩叠在全屏战场上，提高贴边文字的可读性。</summary>
+        /// <summary>顶底实色遮罩叠在全屏战场上，提高贴边文字的可读性；不使用渐变。</summary>
         private void BuildChrome()
         {
             var top = Surface(transform, "TopBand", UiSurfaceKind.Veil);
-            top.Body(BattleUiTheme.WithAlpha(BattleUiTheme.Char, .95f), BattleUiTheme.WithAlpha(BattleUiTheme.Ink, 0f))
+            top.Flat(BattleUiTheme.WithAlpha(BattleUiTheme.Char, .95f))
                .Border(Color.clear, 0f);
             var topRect = top.rectTransform;
             topRect.anchorMin = new Vector2(0, 1);
@@ -54,7 +54,7 @@ namespace TowerDefense.UI
             top.raycastTarget = false;
 
             var bottom = Surface(transform, "BottomBand", UiSurfaceKind.Veil);
-            bottom.Body(BattleUiTheme.WithAlpha(BattleUiTheme.Ink, 0f), BattleUiTheme.WithAlpha(BattleUiTheme.Ink, .96f))
+            bottom.Flat(BattleUiTheme.WithAlpha(BattleUiTheme.Ink, .96f))
                   .Border(Color.clear, 0f);
             var bottomRect = bottom.rectTransform;
             bottomRect.anchorMin = Vector2.zero;
@@ -159,7 +159,7 @@ namespace TowerDefense.UI
             _barrage = UiKit.Button(group, "Fire", "E  发动", UiButtonKind.Primary, () => _game.TriggerBarrage());
             PinBottomLeft(_barrage.GetComponent<RectTransform>(), 340f, 24f, 240f, 56f);
             _barragePanel = _barrage.GetComponent<UiPanel>();
-            _barrageHalo = UiHalo.Attach(_barragePanel, BattleUiTheme.GlowScarlet, 26f).Breathe(2.2f, .45f);
+            _barrageHalo = UiHalo.Attach(_barragePanel, BattleUiTheme.Action);
             _barrageLabel = _barrage.GetComponentInChildren<UiText>();
 
             var rail = Image(group, "Rail", BattleUiTheme.WithAlpha(BattleUiTheme.Bone, .16f));
@@ -226,7 +226,7 @@ namespace TowerDefense.UI
                 .Also(t => t.SetAlignment(TextAnchor.MiddleRight));
 
 
-            card.Halo = UiHalo.Attach(panel, BattleUiTheme.GlowScarlet, 22f).Breathe(1.6f, .40f);
+            card.Halo = UiHalo.Attach(panel, BattleUiTheme.Scarlet);
 
             card.Button = panel.gameObject.AddComponent<Button>();
             card.Button.targetGraphic = panel;

@@ -11,7 +11,7 @@ namespace TowerDefense.UI
     ///   （外扩顶点 alpha=0 到边缘 alpha=1 线性过渡），任何分辨率下无边缘锯齿
     /// - 弧线段数 24/角（视觉正圆弧，无多边形感）
     /// - 进度条截断端同样自动抗锯齿
-    /// 材质使用 UI_Acrylic：顶光/底影/磨砂/毛玻璃由 shader 提供。
+    /// 纯色平涂；材质不使用顶光、磨砂、毛玻璃或模糊。
     /// </summary>
     public sealed class RoundedRectImage : Image
     {
@@ -19,12 +19,12 @@ namespace TowerDefense.UI
 
         /// <summary>
         /// 直角主题全局开关：为真时无视各面板/按钮传入的 cornerRadius，一律渲染为锐利直角矩形。
-        /// 单一来源控制「直角边 + 玻璃」的整体语言（呼应主题：方舟式终端，统一直角）。
+        /// 单一来源控制直角边语言，避免调用点各自改圆角。
         /// </summary>
         public static bool ForceSquareEdges = true;
 
-        [SerializeField] private float _cornerRadius = 10f;
-        [SerializeField] private float _borderWidth = 1f;
+        [SerializeField] private float _cornerRadius = 0f;
+        [SerializeField] private float _borderWidth = 1.5f;
         [SerializeField] private Color _borderColor = new Color(1f, 1f, 1f, 0.14f);
         [SerializeField] private float _progress = 1f;
         private float _lastScale = -1f;

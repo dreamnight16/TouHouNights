@@ -8,7 +8,7 @@ namespace TowerDefense.UI
     /// <summary>面板用途。</summary>
     public enum UiSurfaceKind
     {
-        /// <summary>信息面板：平涂的石墨底 + 发丝描边。</summary>
+        /// <summary>信息面板：平涂的石墨底 + 1.5px 描边。</summary>
         Panel = 0,
 
         /// <summary>可交互卡片：比 Panel 亮一档的平涂底色。</summary>
@@ -21,10 +21,10 @@ namespace TowerDefense.UI
     /// <summary>按钮语义。</summary>
     public enum UiButtonKind
     {
-        /// <summary>主行动：绯色实心。</summary>
+        /// <summary>主行动：蓝色实心 + 1.5px 描边。</summary>
         Primary = 0,
 
-        /// <summary>次级行动：暗底、发丝描边和骨白文字。</summary>
+        /// <summary>次级行动：暗底、1.5px 描边和骨白文字。</summary>
         Ghost = 1,
 
         /// <summary>安静行动：无描边，灰字。用于「返回 / 退出」这类不该抢注意力的入口。</summary>
@@ -98,7 +98,7 @@ namespace TowerDefense.UI
 
         // ================= 面板 =================
 
-        /// <summary>按用途取一块面板。返回 <see cref="UiPanel"/>，可以继续链式覆盖辉光 / 切角。</summary>
+        /// <summary>按用途取一块面板。返回 <see cref="UiPanel"/>，可以继续链式覆盖描边 / 切角。</summary>
         public static UiPanel Surface(Transform parent, string name, UiSurfaceKind kind)
         {
             var go = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(UiPanel));
@@ -107,7 +107,7 @@ namespace TowerDefense.UI
 
             switch (kind)
             {
-                // 面板预设使用平涂底色，层次由明度、描边和辉光区分。
+                // 层次只靠明度与 1.5px 描边，不使用辉光或渐变。
 
                 case UiSurfaceKind.Panel:
                     panel.Flat(BattleUiTheme.Slate)
@@ -198,10 +198,9 @@ namespace TowerDefense.UI
             var panel = Surface(parent, name, kind == UiButtonKind.Primary ? UiSurfaceKind.Card : UiSurfaceKind.Panel);
             if (kind == UiButtonKind.Primary)
             {
-                // 主行动使用绯色实心和辉光。
-                panel.Flat(BattleUiTheme.Scarlet)
-                     .Border(BattleUiTheme.Lift(BattleUiTheme.Scarlet, .45f), BattleUiTheme.Border)
-                     .Glow(BattleUiTheme.GlowScarlet, 14f);
+                // 主行动使用蓝色实心和线色描边；强调不靠辉光。
+                panel.Flat(BattleUiTheme.Action)
+                     .Border(BattleUiTheme.EdgeStrong, BattleUiTheme.Border);
             }
             else if (kind == UiButtonKind.Quiet)
             {
@@ -223,7 +222,7 @@ namespace TowerDefense.UI
             float insetV = Mathf.Min(BattleUiTheme.Gap.Xs, inset);
 
             var text = UiFactory.CreateText(panel.transform, "Label", label, size,
-                kind == UiButtonKind.Primary ? BattleUiTheme.Ink : BattleUiTheme.Bone,
+                kind == UiButtonKind.Primary ? DndlTokens.System.OnPrimary : BattleUiTheme.Bone,
                 TextAnchor.MiddleCenter);
             Stretch(text.rectTransform);
             text.rectTransform.offsetMin = new Vector2(inset, insetV);

@@ -4,6 +4,27 @@ SAST 游戏开发与设计组免试题 · 程序方向 · **选项二 选项 B�
 
 以东方 Project 为主题的即时部署塔防。敌人从三条路线进攻基地，玩家用灵力部署五种塔，配合撤退、符卡技能和弹幕防守。攻击自动进行，建造与战斗同时推进；标题页提供战役、单关练习、音乐盒和设置。
 
+## 架构与对象
+
+下图由当前 `Assets/Scripts` 的类型与 `tools/Build-Windows.ps1` 的构建路径绘制，是结构图，不是运行截图。实线表示代码引用，虚线表示 token 的依赖方向；底部构建与截图验收未在本机执行，原因见「验证范围」。
+
+![运行时结构：启动、模拟、界面对象与构建验收链](docs/architecture.svg)
+
+### 对象表
+
+| 场景 | 对象与组成 | 数据 / 动作 |
+| --- | --- | --- |
+| 标题页 | `FrontEndUi.BuildHome`：MoonHalo、Moon、MoonCarve、Kicker、Title、EnglishTitle、HomeMeta、ColumnRule，以及 5 个 MenuRow | 读取标题、最高分与设置；开始游戏、练习模式、音乐盒、设置、退出 |
+| 练习 / 音乐盒 / 设置 | `BuildPractice`、`BuildMusicBox`、`BuildSettings`：5 关进度行；5 首曲目行和播放器面板；音量滑条、镜头开关、全屏按钮 | `GameConfig` 的关卡数据、`BattleMusic` 的曲目状态、`GameSettings` 的持久设置；选关、切歌、调音量、开关镜头、切换全屏 |
+| 战斗 HUD | `BattleUiRoot.Build` 与 `.Views`：TopBand、MissionTag、Readout（击破 / 出现 / 结界耐久）、TimeControls、Barrage、Hand（5 张 DeployCard）、EnemyIntel、Alert | 按帧读取 `GameManager`、`WaveSpawner`、`TowerPlacer`；切倍速、暂停、切换索敌、发动弹幕、部署塔、悬停查看敌人 |
+| 塔详情 | `BuildDossier`：标题、耐久、属性、符卡状态；符卡发动与撤退按钮 | 选中 `Tower` 后显示；攻击塔可发动 BOOM，任意塔可撤退并返还灵力 |
+| 暂停 | `BuildPause`：全屏遮罩、Cut 面板、PAUSED 水印、继续 / 重新开始 / 音乐 / 返回标题 | 由 `GameManager.IsPaused` 驱动；恢复、重开、静音、返回标题 |
+| 结算 | `BuildResult`：遮罩、RESULT / 作战结果、标题、色带、评级、统计、记录标记、再来一次 / 返回标题 | 读取 `GameResult`；重开当前战役或练习、返回标题 |
+
+### 视觉与 token
+
+战斗 HUD、前端页、塔详情和暂停/结算的调色、字号、间距、描边与动效通过 `BattleUiTheme` / `TdTheme` 读取 `DndlTokens`；后者固定 DNDL 2.0.0 的 `system-dark` 映射，不复制网页 CSS，也不新增第二套颜色。面板是实心材质与 1.5px 描边，运行时 UI 不使用渐变、玻璃、模糊或内高光；`UiCorner.Diagonal` 只用于切角卡片，不是圆角。世界空间血条按血量在绿 / 黄 / 红间插值，用方形轨道，属于战斗读数而非 token 语义色。
+
 ## 运行
 
 ### Windows 发布包
@@ -26,7 +47,7 @@ SAST 游戏开发与设计组免试题 · 程序方向 · **选项二 选项 B�
 
 安装同版本 Unity 的 Windows Build Support（Mono），在项目根目录执行 `powershell -ExecutionPolicy Bypass -File tools/Build-Windows.ps1`，输出为 `Builds/Windows/`。脚本在独立构建副本中使用编辑器自带的 UGUI/TMP 源码，绕过本机已复现的包管理器解析错误；不会将缓存或临时 Vendor 源码加入提交工程。正常包解析环境也可使用 Unity 菜单 `Tools > Tower Defense > Build Windows Submission`。
 
-本次代码审查没有执行上述构建流程，构建结果与发布包均未复验。
+本机 Unity 许可证不可用，上述构建流程未执行；构建结果与发布包均未复验。
 
 ## 操作
 
@@ -96,7 +117,7 @@ SAST 游戏开发与设计组免试题 · 程序方向 · **选项二 选项 B�
 - **路径与推进**：[MapSystem.cs](Assets/Scripts/Systems/MapSystem.cs) 将道路格构成四邻接图，从基地 BFS 生成距离场；[WaveSpawner.cs](Assets/Scripts/Systems/WaveSpawner.cs) 通过协程安排刷怪与清场推进。
 - **空间查询**：[SpatialGrid.cs](Assets/Scripts/Systems/SpatialGrid.cs) 按网格分桶，筛选范围内候选；[MinHeap.cs](Assets/Scripts/Util/MinHeap.cs) 为最低血量比例、最短剩余距离维护索敌堆，索引每帧重建。
 - **对象池与命中**：[ObjectPool.cs](Assets/Scripts/Util/ObjectPool.cs) 复用敌人、子弹及部分特效；子弹命中和 AOE 使用代码距离判断。
-- **界面与资源**：[BattleUiRoot.cs](Assets/Scripts/UI/BattleUiRoot.cs) 装配战斗 HUD，[FrontEndUi.cs](Assets/Scripts/UI/FrontEndUi.cs) 管理前端页面；[SpriteFactory.cs](Assets/Scripts/Util/SpriteFactory.cs) 生成基础图元，[BattleMusic.cs](Assets/Scripts/Effects/BattleMusic.cs) 加载本地音乐并处理切曲淡入淡出。
+- **界面与资源**：[BattleUiRoot.cs](Assets/Scripts/UI/BattleUiRoot.cs) 装配战斗 HUD，[FrontEndUi.cs](Assets/Scripts/UI/FrontEndUi.cs) 管理前端页面；[UiKit.cs](Assets/Scripts/UI/UiKit.cs) 提供面板、按钮、文字与切角图元，[DndlTokens.cs](Assets/Scripts/UI/DndlTokens.cs) 固定 DNDL 2.0.0 token，`BattleUiTheme` / `TdTheme` 只做映射；[SpriteFactory.cs](Assets/Scripts/Util/SpriteFactory.cs) 生成基础图元，[BattleMusic.cs](Assets/Scripts/Effects/BattleMusic.cs) 加载本地音乐并处理切曲淡入淡出。
 
 ## 字体与音乐
 
@@ -108,10 +129,17 @@ SAST 游戏开发与设计组免试题 · 程序方向 · **选项二 选项 B�
 
 ## 验证范围
 
-本次改动只做了 C# 代码级审查与静态检查：
+当前验证到代码级编译，没有执行 Unity Play Mode、Windows 构建或发布包启动。
 
-- 已执行：`git diff --check`；逐行核对四个脚本的改动；核对字体文件与五首音乐的字节数、SHA-256。
-- 已执行：使用 Unity 安装内附的 Roslyn `csc` 与 Unity 6000.5.9f1 程序集编译 `Assets/Scripts` 下全部 49 个 C# 文件，退出码 0；只有 3 条既有 `FindFirstObjectByType` 过时警告，位于未改动的 `BattleMusic.cs`。这不是 Unity 构建。
-- 未执行：Unity 6000.5.9f1 的 Play Mode、Windows 构建、发布包启动、性能与兼容性测试。
+- 已执行：`git diff --check`；逐行核对 UI 改动；核对字体文件与五首音乐的字节数、SHA-256。
+- 已执行：`powershell -NoProfile -ExecutionPolicy Bypass -File tools/Compile-Check.ps1`。脚本使用 Unity 6000.5.9f1 自带的 Mono `csc`、netstandard 2.1 兼容引用与编辑器模板中的 UGUI/TMP 程序集，编译 `Assets/Scripts` 下全部 50 个 C# 文件；退出码 0，生成 179,200 字节程序集。脚本屏蔽既有的 CS0618 过时警告（`FindFirstObjectByType`），其他错误与警告为 0。这不是 Unity 构建。
+- 已修复：首次运行上述编译发现 `BattleUiRoot.cs` 三处引用不存在的 `BattleUiTheme.Motion.Normal`（`Motion` 只定义 `Fast/Base/Slow`），改为 `Motion.Base` 后编译通过。
+- 已执行：用 Edge 无头模式将 `docs/architecture.svg` 渲染为 1200×900 PNG 并检查版式；该图是源码结构图，不是运行截图。
+- 未执行：Unity Play Mode、Windows 构建、发布包启动、性能与兼容性测试、界面截图。本机启动 Unity 批处理构建时报告 `No valid Unity Editor license found`，`Builds/Logs/windows-submission-build.log` 记录返回码 198；没有生成 `Builds/Windows/`，也没有 `.reports/` 截图。
+- 未验证：对象表与架构图不能替代实际交互、键盘、窄屏、暂停与结算状态的运行验收。
 
-暂停/结算冻结和阶段计时的运行时行为需要在 Unity 编辑器中复验；静态 diff 不能替代 Play Mode 或构建结果。
+暂停/结算冻结和阶段计时的运行时行为仍需在有有效 Unity 许可证的机器上复验。
+
+## 文档语言
+
+当前只维护中文 README。英文、繁体中文和日文版本尚未经过真实翻译与技术核对，本次任务也未授权新增语种，因此不生成机翻占位版本；新增语种时应以本文件为技术事实源逐项对齐。代码、命令与验证记录优先于文档描述。
