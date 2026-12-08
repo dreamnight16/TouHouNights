@@ -6,7 +6,7 @@ namespace TowerDefense.UI
     /// Compatibility facade for world floating text and the handful of layout
     /// constants that predate DndlTokens. Visible colours, type sizes, gaps,
     /// edges and motion resolve to DndlTokens; this type must not grow a second
-    /// palette. Radius is zero because DNDL 2.0 uses sharp or cut rectangles here.
+    /// palette. Radius is zero because DNDL 3.0 uses sharp or chamfered rectangles here.
     /// </summary>
     public static class TdTheme
     {
@@ -42,7 +42,7 @@ namespace TowerDefense.UI
 
         public static readonly Color Accent = DndlTokens.System.Primary;
         public static readonly Color AccentBright = DndlTokens.Lift(DndlTokens.System.Primary, .30f);
-        public static readonly Color AccentDeep = DndlTokens.Reference.BlueDeep;
+        public static readonly Color AccentDeep = DndlTokens.Palette.Terminal.Brand;
         public static readonly Color Surface0 = DndlTokens.System.Bg;
         public static readonly Color Surface1 = DndlTokens.System.Surface;
         public static readonly Color Surface2 = DndlTokens.System.Surface2;
@@ -61,7 +61,7 @@ namespace TowerDefense.UI
         public static readonly Color LifeLossText = DndlTokens.System.Danger;
 
         public static readonly Color GradePhi = DndlTokens.System.Primary;
-        public static readonly Color GradeV = DndlTokens.Reference.Lilac;
+        public static readonly Color GradeV = DndlTokens.Palette.Terminal.Accent4;
         public static readonly Color GradeS = DndlTokens.System.Success;
         public static readonly Color GradeA = DndlTokens.System.Ink;
         public static readonly Color GradeB = DndlTokens.System.Secondary;
@@ -70,9 +70,9 @@ namespace TowerDefense.UI
         public const int Tiny = DndlTokens.Type.Meta;
         public const int Small = DndlTokens.Type.Label;
         public const int Body = DndlTokens.Type.Body;
-        public const int Big = DndlTokens.Type.SectionMin;
-        public const int Huge = DndlTokens.Type.SectionMax;
-        public const int GradeSize = DndlTokens.Type.DisplayMin;
+        public const int Big = DndlTokens.Type.Heading;
+        public const int Huge = DndlTokens.Type.Section;
+        public const int GradeSize = DndlTokens.Type.Display;
 
         public static class Sem
         {
@@ -97,10 +97,10 @@ namespace TowerDefense.UI
 
         public static class Motion
         {
-            public const float Fast = DndlTokens.Motion.EffectsFast;
-            public const float Base = DndlTokens.Motion.Effects;
-            public const float Slow = DndlTokens.Motion.EffectsSlow;
-            public const float Hold = DndlTokens.Motion.SpatialSlow;
+            public const float Fast = DndlTokens.Motion.Dur1;
+            public const float Base = DndlTokens.Motion.Dur3;
+            public const float Slow = DndlTokens.Motion.Dur4;
+            public const float Hold = DndlTokens.Motion.Dur5;
         }
 
         public static class Radius

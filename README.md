@@ -23,7 +23,7 @@ SAST 游戏开发与设计组免试题 · 程序方向 · **选项二 选项 B�
 
 ### 视觉与 token
 
-战斗 HUD、前端页、塔详情和暂停/结算的调色、字号、间距、描边与动效通过 `BattleUiTheme` / `TdTheme` 读取 `DndlTokens`。后者逐项固定 DNDL 2.0.0 `tokens.json` 的 `system-dark`：reference 20 色，以及 bg `#0B0918`、surface `#171327`、surface-2 `#211A37`、ink `#F6EEDB`、muted `#9690AA`、line `rgba(244,238,220,.17)`、line-strong `rgba(244,238,220,.38)`、primary `#4238FF`、secondary/danger `#FF5B7C`、success `#55E3B8`、warning/focus `#E4FF4F` 和 content 五色数组；没有复制网页 CSS，也没有为对比度手改上游值。UGUI 不能执行 CSS `clamp()`，字号取固定像素：display/title 采用 clamp 下限 70/40，section 采用 24–38；这是运行时选择，不是 token 的响应式原值。面板是实心材质与 1.5px 描边，运行时 UI 不使用渐变、玻璃、模糊或内高光；`UiCorner.Diagonal` 只用于切角卡片，不是圆角。世界空间血条按血量在绿 / 黄 / 红间插值，用方形轨道，属于战斗读数而非 token 语义色。
+战斗 HUD、前端页、塔详情和暂停/结算的调色、字号、间距、描边与动效通过 `BattleUiTheme` / `TdTheme` 读取 `DndlTokens`。后者逐项固定 DNDL 3.0.0-rc.1 `tokens.css` 的 terminal 主题：paper 与 terminal 各 20 个颜色角色、terminal 的 accent-1..8、14 个 system 语义角色（bg / surface / surface-2 / ink / muted / line / line-strong / primary / on-primary / secondary / success / warning / danger / focus）和 5 项 content（terminal accent-1..5）。背景 `#0b0d0e`、surface `#111416`、ink `#edefe9`、signal `#35d5d9`、focus `#6ff0f2`；没有复制网页 CSS，也没有为对比度手改上游值。3.0 固定层不提供响应式字号，UGUI 直接取固定像素：display 64 / title 46 / section 34 / heading 26 / body 14 / label 11 / meta 10。几何零圆角、描边 1px，控件高只用 28 / 32 / 40 / 48；运行时 UI 不使用渐变、玻璃、模糊或内高光；`UiCorner.Diagonal` 只用于切角卡片，不是圆角。字体仍是原有的 Noto Sans CJK SC 单一字族，DNDL 的宋体标题 / 窄体数字 / 等宽技术信息角色尚未接入，属于未完成项。世界空间血条按血量在绿 / 黄 / 红间插值，用方形轨道，属于战斗读数而非 token 语义色。
 
 ## 运行
 
@@ -117,7 +117,7 @@ SAST 游戏开发与设计组免试题 · 程序方向 · **选项二 选项 B�
 - **路径与推进**：[MapSystem.cs](Assets/Scripts/Systems/MapSystem.cs) 将道路格构成四邻接图，从基地 BFS 生成距离场；[WaveSpawner.cs](Assets/Scripts/Systems/WaveSpawner.cs) 通过协程安排刷怪与清场推进。
 - **空间查询**：[SpatialGrid.cs](Assets/Scripts/Systems/SpatialGrid.cs) 按网格分桶，筛选范围内候选；[MinHeap.cs](Assets/Scripts/Util/MinHeap.cs) 为最低血量比例、最短剩余距离维护索敌堆，索引每帧重建。
 - **对象池与命中**：[ObjectPool.cs](Assets/Scripts/Util/ObjectPool.cs) 复用敌人、子弹及部分特效；子弹命中和 AOE 使用代码距离判断。
-- **界面与资源**：[BattleUiRoot.cs](Assets/Scripts/UI/BattleUiRoot.cs) 装配战斗 HUD，[FrontEndUi.cs](Assets/Scripts/UI/FrontEndUi.cs) 管理前端页面；[UiKit.cs](Assets/Scripts/UI/UiKit.cs) 提供面板、按钮、文字与切角图元，[DndlTokens.cs](Assets/Scripts/UI/DndlTokens.cs) 固定 DNDL 2.0.0 token，`BattleUiTheme` / `TdTheme` 只做映射；[SpriteFactory.cs](Assets/Scripts/Util/SpriteFactory.cs) 生成基础图元，[BattleMusic.cs](Assets/Scripts/Effects/BattleMusic.cs) 加载本地音乐并处理切曲淡入淡出。
+- **界面与资源**：[BattleUiRoot.cs](Assets/Scripts/UI/BattleUiRoot.cs) 装配战斗 HUD，[FrontEndUi.cs](Assets/Scripts/UI/FrontEndUi.cs) 管理前端页面；[UiKit.cs](Assets/Scripts/UI/UiKit.cs) 提供面板、按钮、文字与切角图元，[DndlTokens.cs](Assets/Scripts/UI/DndlTokens.cs) 固定 DNDL 3.0.0-rc.1 `tokens.css` 的 terminal token，`BattleUiTheme` / `TdTheme` 只做映射；[SpriteFactory.cs](Assets/Scripts/Util/SpriteFactory.cs) 生成基础图元，[BattleMusic.cs](Assets/Scripts/Effects/BattleMusic.cs) 加载本地音乐并处理切曲淡入淡出。
 
 ## 字体与音乐
 
@@ -132,8 +132,9 @@ SAST 游戏开发与设计组免试题 · 程序方向 · **选项二 选项 B�
 当前验证到代码级编译，没有执行 Unity Play Mode、Windows 构建或发布包启动。
 
 - 已执行：`git diff --check`；逐行核对 UI 改动；核对字体文件与五首音乐的字节数、SHA-256。
-- 已执行：`powershell -NoProfile -ExecutionPolicy Bypass -File tools/Compile-Check.ps1`。脚本使用 Unity 6000.5.9f1 自带的 Mono `csc`、netstandard 2.1 兼容引用与编辑器模板中的 UGUI/TMP 程序集，编译 `Assets/Scripts` 下全部 50 个 C# 文件；退出码 0，生成 179,712 字节程序集。脚本屏蔽既有的 CS0618 过时警告（`FindFirstObjectByType`），其他错误与警告为 0。这不是 Unity 构建。
-- 已执行：`powershell -NoProfile -ExecutionPolicy Bypass -File tools/Check-DndlTokens.ps1`。脚本读取上游 `dreamnight-design/tokens.json` 与 `DndlTokens.cs`，逐项比对 20 个 reference 颜色、14 个 system 角色（含 line 的 RGB 与 alpha、引用别名）和 5 项 content 的顺序；退出码 0，输出 `TOKEN CHECK PASS`。上游路径不是本机默认布局时用 `-TokensPath` 指定。
+- 已执行：`powershell -NoProfile -ExecutionPolicy Bypass -File tools/Compile-Check.ps1`。脚本使用 Unity 6000.5.9f1 自带的 Mono `csc`、netstandard 2.1 兼容引用与编辑器模板中的 UGUI/TMP 程序集，编译 `Assets/Scripts` 下全部 50 个 C# 文件；退出码 0，生成 180,736 字节程序集。脚本屏蔽既有的 CS0618 过时警告（`FindFirstObjectByType`），其他错误与警告为 0。这不是 Unity 构建。
+- 已执行：`powershell -NoProfile -ExecutionPolicy Bypass -File tools/Check-DndlTokens.ps1`。脚本读取上游 `dreamnight-design/tokens.css` 与 `tokens.json`（只取版本戳），逐项重算：paper / terminal 各 20 个颜色角色、terminal accent-1..8、14 个 system 角色映射、5 项 content 顺序，以及 type / space / geometry / control / layout / motion 常量与 `shadow-1` 的 elevation（rem、px、ms 换算后比对），并断言 C# `Version` 等于 `tokens.json` 的 `$meta.version`；退出码 0，输出 `TOKEN CHECK PASS: 20 paper colours, 20 terminal colours, 14 system roles, 5 content entries, 7 type steps, 9 space steps, 8 geometry steps, 9 control steps, 7 layout steps, 6 motion steps, 2 elevation entries match tokens.css`。上游路径不是本机默认布局时用 `-TokensPath` 指定。
+- 已执行：向上述检查注入两处漂移（`Type.Body` 14→15、`System.Focus` 改指 `Info`）后重跑，脚本逐条报 `TOKEN CHECK FAIL` 并返回 1，确认不是空跑放行。
 - 已修复：首次运行上述编译发现 `BattleUiRoot.cs` 三处引用不存在的 `BattleUiTheme.Motion.Normal`（`Motion` 只定义 `Fast/Base/Slow`），改为 `Motion.Base` 后编译通过。
 - 已执行：用 Edge 无头模式将 `docs/architecture.svg` 渲染为 1200×900 PNG 并检查版式；该图是源码结构图，不是运行截图。
 - 未执行：Unity Play Mode、Windows 构建、发布包启动、性能与兼容性测试、界面截图。本机启动 Unity 批处理构建时报告 `No valid Unity Editor license found`，`Builds/Logs/windows-submission-build.log` 记录返回码 198；没有生成 `Builds/Windows/`，也没有 `.reports/` 截图。

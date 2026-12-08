@@ -36,15 +36,15 @@ namespace TowerDefense.UI
         public static readonly Color Danger = DndlTokens.System.Danger;
 
         public const int Safe = DndlTokens.Space.Xxl;
-        public const float Hairline = 1f;
+        public const float Hairline = DndlTokens.Shape.Edge;
         public const float Border = DndlTokens.Shape.Edge;
 
         public static class Type
         {
-            public const int Display = DndlTokens.Type.DisplayMin;
-            public const int Big = DndlTokens.Type.TitleMin;
-            public const int Title = DndlTokens.Type.SectionMin;
-            public const int Heading = DndlTokens.Type.SectionMin;
+            public const int Display = DndlTokens.Type.Display;
+            public const int Big = DndlTokens.Type.Title;
+            public const int Title = DndlTokens.Type.Section;
+            public const int Heading = DndlTokens.Type.Section;
             public const int Body = DndlTokens.Type.Body;
             public const int Small = DndlTokens.Type.Label;
             public const int Micro = DndlTokens.Type.Meta;
@@ -62,9 +62,9 @@ namespace TowerDefense.UI
 
         public static class Motion
         {
-            public const float Fast = DndlTokens.Motion.EffectsFast;
-            public const float Base = DndlTokens.Motion.Effects;
-            public const float Slow = DndlTokens.Motion.EffectsSlow;
+            public const float Fast = DndlTokens.Motion.Dur1;
+            public const float Base = DndlTokens.Motion.Dur3;
+            public const float Slow = DndlTokens.Motion.Dur4;
         }
 
         public static Color WithAlpha(Color color, float alpha)
