@@ -148,7 +148,7 @@ namespace TowerDefense.UI
             AddImage(root, size, "EdgeTL", new Vector2(-mid, mid), new Vector2(edge, bar), color, null, 45f);
         }
 
-        // ---- 内部 ----
+        // 内部
 
         private static RectTransform CreateRoot(Transform parent, string name, float size)
         {

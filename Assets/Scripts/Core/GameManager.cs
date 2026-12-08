@@ -130,7 +130,7 @@ namespace TowerDefense.Core
             _closestToEndHeap.Rebuild(_enemies);
         }
 
-        // ---- 组装 ----
+        // 组装
 
         private void EnsureCamera()
         {
@@ -242,7 +242,7 @@ namespace TowerDefense.Core
             ResetSpeed();
         }
 
-        // ---- Stage 自动推进 ----
+        // Stage 自动推进
 
         private void StartGame()
         {
@@ -277,7 +277,7 @@ namespace TowerDefense.Core
             Time.timeScale = 0f; // 结束定格
         }
 
-        // ---- 时间控制（暂停与变速）----
+        // 时间控制（暂停与变速）
 
         private static readonly float[] SpeedLevels = { 0.5f, 1f, 2f, 4f };
 
@@ -317,7 +317,7 @@ namespace TowerDefense.Core
             ApplyTimeScale();
         }
 
-        // ---- 灵力（部署费用）----
+        // 灵力（部署费用）
 
         /// <summary>部署符卡时扣除灵力；灵力不足则拒绝部署。</summary>
         public bool TrySpendSpirit(int amount)
@@ -335,7 +335,7 @@ namespace TowerDefense.Core
             _spirit = Mathf.Min(GameConfig.MaxSpirit, _spirit + amount);
         }
 
-        // ---- 敌人生命周期 ----
+        // 敌人生命周期
 
         public void NotifyEnemySpawned(Enemy enemy)
         {
@@ -396,7 +396,7 @@ namespace TowerDefense.Core
             Time.timeScale = 0f;
         }
 
-        // ---- 塔生命周期 ----
+        // 塔生命周期
 
         public void NotifyTowerSpawned(Tower tower)
         {
@@ -461,7 +461,7 @@ namespace TowerDefense.Core
             Destroy(tower.gameObject);
         }
 
-        // ---- 索敌 / 伤害 ----
+        // 索敌 / 伤害
 
         public Enemy SelectTarget(Vector2 position, int rangeCells)
         {
@@ -591,7 +591,7 @@ namespace TowerDefense.Core
             return Mathf.Max(Mathf.Abs(a.x - b.x), Mathf.Abs(a.y - b.y));
         }
 
-        // ---- 流程控制 ----
+        // 流程控制
 
         public void CycleTargetingPriority()
         {
@@ -600,7 +600,7 @@ namespace TowerDefense.Core
             TargetingPriority = (TargetingPriority)next;
         }
 
-        // ---- 结算 / 评分 ----
+        // 结算 / 评分
 
         /// <summary>计算结算数据与 Phigros 风格评级（Φ/V/S/A/B/C）。</summary>
         public GameResult GetResult()
@@ -671,7 +671,7 @@ namespace TowerDefense.Core
             return "C";
         }
 
-        // ---- 弹幕射击（东方风格）----
+        // 弹幕射击（东方风格）
 
         /// <summary>P点攒满后触发弹幕射击：范围扫射 + 跟踪弹，持续数秒。</summary>
         public void TriggerBarrage()

@@ -5,7 +5,7 @@ namespace TowerDefense.Core
     /// <summary>战场共用的配色、明暗处理和渲染层序。</summary>
     public static class WorldArt
     {
-        // ---- 背景与道路 ----
+        // 背景与道路
         public static readonly Color Abyss = Hex("0D1420");        // 战场背景
         public static readonly Color BoardPlate = Hex("182434");   // 可部署棋盘底
         public static readonly Color GridMinor = new Color(1f, 1f, 1f, 0.05f);
@@ -19,7 +19,7 @@ namespace TowerDefense.Core
         public static readonly Color RoadEdgeDark = new Color(0f, 0f, 0f, .45f);       // 下沿（背光）
         public static readonly Color RoadLift = new Color(1f, 1f, 1f, .10f);           // 每格顶面的受光带
 
-        // ---- 夜色天幕 ----
+        // 夜色天幕
         public static readonly Color SkyHigh = Hex("05070E");      // 天顶
         public static readonly Color SkyMid = Hex("0B1526");       // 中天
         public static readonly Color SkyLow = Hex("26333F");       // 地平（暖灰蓝）
@@ -27,7 +27,7 @@ namespace TowerDefense.Core
         public static readonly Color Sakura = Hex("FFC4D6");       // 樱瓣
         public static readonly Color GoldDust = Hex("E3C489");     // 金尘
 
-        // ---- 漆器与金线 ----
+        // 漆器与金线
         public static readonly Color Lacquer = Hex("1A2634");      // 漆板底（明显亮于天幕）
         public static readonly Color LacquerLift = Hex("24313F");  // 漆板受光面
         public static readonly Color GoldLine = new Color(.78f, .66f, .42f, .20f);
@@ -41,7 +41,7 @@ namespace TowerDefense.Core
         public static readonly Color Lantern = Hex("FFB45A");      // 灯笼暖光
         public static readonly Color LanternDeep = Hex("4A2A12");  // 灯笼暗部
 
-        // ---- 阵营 ----
+        // 阵营
         public static readonly Color Ally = Hex("4FA3E3");         // 我方主色（蓝）
         public static readonly Color AllyDeep = Hex("12283C");     // 我方暗部
         public static readonly Color AllyBright = Hex("9FD4FF");   // 我方高光
@@ -52,12 +52,12 @@ namespace TowerDefense.Core
         public static readonly Color FoeBright = Hex("FFC2C8");    // 敌方高光
         public static readonly Color FoeGlow = new Color(1.00f, 0.42f, 0.48f, 0.24f);
 
-        // ---- 光照 / 描边 ----
+        // 光照 / 描边
         public static readonly Color Ink = Hex("05080C");          // 统一描边（近黑）
         public static readonly Color RimLight = new Color(1f, 1f, 1f, 0.30f);   // 顶部受光
         public static readonly Color Shadow = new Color(0f, 0f, 0f, 0.32f);     // 落地投影
 
-        // ---- 渲染层序分区 ----
+        // 渲染层序分区
         // 按用途分配排序区间，避免遮挡顺序依赖相机距离。
         public const int LayerSky = -14;        // 天幕渐变
         public const int LayerStars = -13;      // 星野

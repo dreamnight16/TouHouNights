@@ -41,7 +41,7 @@ namespace TowerDefense.Actors
         public float MaxHealth => _maxHealth;
         public float HealthRatio => _maxHealth > 0f ? _health / _maxHealth : 0f;
 
-        // ---- 二技能 BOOM 状态 ----
+        // 二技能 BOOM 状态
         public float Xp => _xp;
         public bool CanBoom => _definition != null && _definition.Damage > 0f;   // 只有能造成伤害的塔可引爆
         public float BoomReadyRatio => CanBoom ? Mathf.Clamp01(_xp / GameConfig.BoomThreshold) : 0f;
@@ -92,7 +92,7 @@ namespace TowerDefense.Actors
             var deep = WorldArt.Shade(color, 0.62f);
             var bright = WorldArt.Tint(color, 0.45f);
 
-            // ---- 贴地基座，不随塔身起伏 ----
+            // 贴地基座，不随塔身起伏
             var ground = new GameObject("Ground");
             ground.transform.SetParent(transform, false);
             ground.transform.localPosition = new Vector3(0f, 0f, -GameConfig.TowerVisualHeight);
@@ -112,7 +112,7 @@ namespace TowerDefense.Actors
                 tick.transform.localRotation = Quaternion.Euler(0f, 0f, i * 90f);
             }
 
-            // ---- 悬浮塔身组（缩放/浮空/后坐统一作用；基座与血条保持贴地） ----
+            // 悬浮塔身组（缩放/浮空/后坐统一作用；基座与血条保持贴地）
             var visualRoot = new GameObject("VisualRoot");
             visualRoot.transform.SetParent(transform, false);
             visualRoot.transform.localPosition = Vector3.zero;
@@ -122,7 +122,7 @@ namespace TowerDefense.Actors
                 SpriteFactory.Glow(0.60f, WorldArt.Alpha(color, 0.55f)), 5, Vector3.zero, Color.white);
             _auraSr.color = new Color(1f, 1f, 1f, AuraRestRatio);
 
-            // ---- 炮塔组：整组朝向目标 ----
+            // 炮塔组：整组朝向目标
             var turret = new GameObject("Turret");
             turret.transform.SetParent(_visualRoot, false);
             _turret = turret.transform;

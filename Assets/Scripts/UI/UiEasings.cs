@@ -8,22 +8,22 @@ namespace TowerDefense.UI
     /// </summary>
     public static class UiEasings
     {
-        // ---- Sine ----
+        // Sine
         public static float InSine(float t) { return 1f - Mathf.Cos(t * Mathf.PI * 0.5f); }
         public static float OutSine(float t) { return Mathf.Sin(t * Mathf.PI * 0.5f); }
         public static float InOutSine(float t) { return -(Mathf.Cos(Mathf.PI * t) - 1f) * 0.5f; }
 
-        // ---- Quad ----
+        // Quad
         public static float InQuad(float t) { return t * t; }
         public static float OutQuad(float t) { return 1f - (1f - t) * (1f - t); }
         public static float InOutQuad(float t) { return t < 0.5f ? 2f * t * t : 1f - Mathf.Pow(-2f * t + 2f, 2f) * 0.5f; }
 
-        // ---- Cubic ----
+        // Cubic
         public static float InCubic(float t) { return t * t * t; }
         public static float OutCubic(float t) { return 1f - Mathf.Pow(1f - t, 3f); }
         public static float InOutCubic(float t) { return t < 0.5f ? 4f * t * t * t : 1f - Mathf.Pow(-2f * t + 2f, 3f) * 0.5f; }
 
-        // ---- Quart / Quint / Expo ----
+        // Quart / Quint / Expo
         public static float InQuart(float t) { return t * t * t * t; }
         public static float OutQuart(float t) { return 1f - Mathf.Pow(1f - t, 4f); }
         public static float InExpo(float t) { return t <= 0f ? 0f : Mathf.Pow(2f, 10f * t - 10f); }
@@ -35,7 +35,7 @@ namespace TowerDefense.UI
             return t < 0.5f ? Mathf.Pow(2f, 20f * t - 10f) * 0.5f : (2f - Mathf.Pow(2f, -20f * t + 10f)) * 0.5f;
         }
 
-        // ---- Circ ----
+        // Circ
         public static float InCirc(float t) { return 1f - Mathf.Sqrt(1f - t * t); }
         public static float OutCirc(float t) { return Mathf.Sqrt(1f - Mathf.Pow(t - 1f, 2f)); }
         public static float InOutCirc(float t)
@@ -45,7 +45,7 @@ namespace TowerDefense.UI
                 : (Mathf.Sqrt(1f - Mathf.Pow(-2f * t + 2f, 2f)) + 1f) * 0.5f;
         }
 
-        // ---- Back（回弹超调）----
+        // Back（回弹超调）
         public static float InBack(float t)
         {
             const float c1 = 1.70158f;
@@ -67,7 +67,7 @@ namespace TowerDefense.UI
                 : (Mathf.Pow(2f * t - 2f, 2f) * ((c2 + 1f) * (t * 2f - 2f) + c2) + 2f) * 0.5f;
         }
 
-        // ---- Elastic（弹簧）----
+        // Elastic（弹簧）
         public static float OutElastic(float t)
         {
             if (t <= 0f) return 0f;
@@ -83,7 +83,7 @@ namespace TowerDefense.UI
             return -Mathf.Pow(2f, 10f * t - 10f) * Mathf.Sin((t * 10f - 10.75f) * c4);
         }
 
-        // ---- Bounce ----
+        // Bounce
         public static float OutBounce(float t)
         {
             const float n1 = 7.5625f;

@@ -7,7 +7,7 @@ namespace TowerDefense.Core
     /// <summary>地图、路线、单位、幕次和经济参数。</summary>
     public static class GameConfig
     {
-        // ---- 地图 / 相机 ----
+        // 地图 / 相机
         public const float WorldHalfWidth = 9f;
         public const float WorldHalfHeight = 5f;
         public const float GridCellSize = 1f;
@@ -17,7 +17,7 @@ namespace TowerDefense.Core
         public static readonly Vector3 CameraPosition = new Vector3(0f, -3.9f, 13f);
         public static readonly Vector3 CameraLookAt = new Vector3(0f, -1.0f, 0f);   // 视野中心（负值让地图略偏上，为底部 HUD 让位）
 
-        // ---- 视觉高度（仅影响显示，不参与碰撞）----
+        // 视觉高度（仅影响显示，不参与碰撞）
         public const float TowerVisualHeight = 0.30f;
         public const float EnemyVisualHeight = 0.22f;
         public const float ProjectileVisualHeight = 0.26f;
@@ -31,7 +31,7 @@ namespace TowerDefense.Core
         public static readonly Color RangeCellColor = new Color(0.23f, 0.66f, 0.88f, 0.22f);
         public static readonly Color BaseColor = new Color(0.23f, 0.66f, 0.88f);
 
-        // ---- 灵力（部署费用）----
+        // 灵力（部署费用）
         // 自然回复、击破奖励和离场返还均受上限约束。
         public const int StartingSpirit = 150;        // 初始灵力
         public const int SpiritRegenPerSecond = 1;    // 自然回复：灵力 / 秒
@@ -41,11 +41,11 @@ namespace TowerDefense.Core
         public const float DefeatRefundRatio = 0.2f;   // 被击毁返还 20%
         public const float RetreatRefundRatio = 0.5f;  // 主动撤退返还 50%
 
-        // ---- 基地 ----
+        // 基地
         public const int StartingLives = 10;
         public const int MaxTowers = 8;       // 部署位上限
 
-        // ---- P点 / 得分 / 弹幕射击（东方风格）----
+        // P点 / 得分 / 弹幕射击（东方风格）
         public const float MaxPower = 1f;              // P点上限（满值即可释放弹幕）
         public const float PowerPerKill = 0.04f;       // 每击杀获得的 P点
         public const float PowerDamageBonus = 0.5f;    // P点满时塔伤害加成（+50%）
@@ -87,13 +87,13 @@ namespace TowerDefense.Core
             ProjectileColor = new Color(0.55f, 0.9f, 1f),
         };
 
-        // ---- BOOM：自身子弹累计伤害达标后可手动引爆 ----
+        // BOOM：自身子弹累计伤害达标后可手动引爆
         public const float BoomThreshold = 400f;            // 触发 BOOM 所需累计伤害（XP）
         public const float BoomRadius = 2.4f;              // 爆炸范围（世界单位）
         public const float BoomDamageMultiplier = 5f;      // BOOM 命中伤害 = 基础伤害 × 该倍率
         public const float BoomCooldown = 3f;              // BOOM 之间的最短间隔（秒），防狂点连爆
 
-        // ---- 基地（蓝门）与正交路线（每条一个红门）----
+        // 基地（蓝门）与正交路线（每条一个红门）
         public static readonly Vector2Int BaseCell = new Vector2Int(8, 0);
 
         // 路线只由水平/竖直段组成，坐标均为格子中心；每条路线从红门走到蓝门。
@@ -112,7 +112,7 @@ namespace TowerDefense.Core
             new Color(0.69f, 0.51f, 0.90f),
         };
 
-        // ---- 塔的定义 ----
+        // 塔的定义
         public static readonly Dictionary<TowerType, TowerDefinition> Towers =
             new Dictionary<TowerType, TowerDefinition>
         {
@@ -220,7 +220,7 @@ namespace TowerDefense.Core
             },
         };
 
-        // ---- 敌人的定义 ----
+        // 敌人的定义
         public static readonly Dictionary<EnemyType, EnemyDefinition> Enemies =
             new Dictionary<EnemyType, EnemyDefinition>
         {

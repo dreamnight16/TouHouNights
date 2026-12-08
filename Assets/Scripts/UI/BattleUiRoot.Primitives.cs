@@ -30,7 +30,7 @@ namespace TowerDefense.UI
             return UiKit.MicroLabel(p, n, v, c, x, y, w, h);
         }
 
-        // ---- 定位（Layout.cs 直接用这几个名字）----
+        // 定位（Layout.cs 直接用这几个名字）
 
         private static void PinTopLeft(RectTransform r, float x, float y, float w, float h) => UiKit.PinTopLeft(r, x, y, w, h);
         private static void PinTopRight(RectTransform r, float right, float y, float w, float h) => UiKit.PinTopRight(r, right, y, w, h);

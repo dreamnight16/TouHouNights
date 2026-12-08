@@ -24,7 +24,7 @@ namespace TowerDefense.Util
             Notice         // 顶部横幅 640x44 r8
         }
 
-        // ---- 世界空间贴图 ----
+        // 世界空间贴图
 
         /// <summary>生成一个填满纹理的正方形 Sprite，边长 = size 世界单位。</summary>
         public static Sprite Square(float size, Color color)
@@ -349,7 +349,7 @@ namespace TowerDefense.Util
             });
         }
 
-        // ---- UI 九宫格（Sliced）----
+        // UI 九宫格（Sliced）
 
         /// <summary>
         /// 生成纯白圆角 UI 贴图（带 border 九宫格），Image.type = Sliced 时任意尺寸圆角不变形。
@@ -391,7 +391,7 @@ namespace TowerDefense.Util
             return sprite;
         }
 
-        // ---- 氛围与纹样 ----
+        // 氛围与纹样
 
         /// <summary>
         /// 朝 +y 的尖椭圆樱瓣，两端收细，峰值 alpha 为 0.92。
@@ -664,7 +664,7 @@ namespace TowerDefense.Util
             return (h & 0xFFFFFF) / (float)0xFFFFFF;
         }
 
-        // ---- 内部实现 ----
+        // 内部实现
 
         private static Sprite GetOrCreate(string kindKey, float size, Color color, Func<float, float, float> coverage)
         {

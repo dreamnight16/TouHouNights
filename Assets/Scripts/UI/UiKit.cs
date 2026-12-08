@@ -36,7 +36,7 @@ namespace TowerDefense.UI
     /// </summary>
     public static class UiKit
     {
-        // ================= 布局 =================
+        // 布局
 
         public static void PinTopLeft(RectTransform r, float x, float y, float w, float h)
         {
@@ -96,7 +96,7 @@ namespace TowerDefense.UI
             r.sizeDelta = Vector2.zero;
         }
 
-        // ================= 面板 =================
+        // 面板
 
         /// <summary>按用途取一块面板。返回 <see cref="UiPanel"/>，可以继续链式覆盖描边 / 切角。</summary>
         public static UiPanel Surface(Transform parent, string name, UiSurfaceKind kind)
@@ -151,7 +151,7 @@ namespace TowerDefense.UI
             return rule;
         }
 
-        // ================= 文字 =================
+        // 文字
 
         /// <summary>正文：骨白 / 灰，随锚点摆放，自动缩到框内。</summary>
         public static UiText Label(Transform parent, string name, string value, int size, Color color,
@@ -173,7 +173,7 @@ namespace TowerDefense.UI
             return text;
         }
 
-        // ================= 纹样 =================
+        // 纹样
 
         /// <summary>封印环：断成 4 段的细环，缺口落在对角线上。</summary>
         public static Image SealRing(Transform parent, string name, float size, Color color,
@@ -185,7 +185,7 @@ namespace TowerDefense.UI
             return image;
         }
 
-        // ================= 按钮 =================
+        // 按钮
 
         /// <summary>
         /// 按语义取一个按钮。<paramref name="onClick"/> 会自动附带点击音效。
@@ -258,7 +258,7 @@ namespace TowerDefense.UI
             };
         }
 
-        // ================= 小工具 =================
+        // 小工具
 
         /// <summary>允许在链式表达式里插入一句副作用（例如给创建出来的对象摆位置）。</summary>
         public static T Also<T>(this T value, System.Action<T> action)

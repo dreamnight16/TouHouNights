@@ -68,7 +68,6 @@ namespace TowerDefense.UI
             Deco(p, "TitleRuleAccent", BattleUiTheme.Scarlet, 96, 264, 76, 3);
             Label(p, "EnglishTitle", "～ Tactical Spell Card", 20, BattleUiTheme.Muted, 98, 284, 480, 32);
 
-
             Micro(p, "HomeMeta", "1–5 符阵　·　SPACE 暂停　·　X 倍速　·　E 弹幕", BattleUiTheme.Muted, 96, 620, 620, 16);
             Deco(p, "ColumnRule", BattleUiTheme.Grid, 712, 140, BattleUiTheme.Hairline, 440);
 
@@ -221,7 +220,7 @@ namespace TowerDefense.UI
                 Move(page, "Divider", 80, 150, pageSize.x - 160, BattleUiTheme.Hairline);
             }
 
-            // ---- 标题页 ----
+            // 标题页
             Move(_home, "MoonHalo", narrow ? 200 : 880, -8, narrow ? 320 : 340, narrow ? 320 : 340);
             Move(_home, "Moon", narrow ? 262 : 952, narrow ? 90 : 62, 196, 196);
             // 遮罩圆相对月盘向右上偏移，保持月牙方向。
@@ -240,7 +239,7 @@ namespace TowerDefense.UI
                 // 宽屏末行与左栏对齐；窄屏按竖排版式定位。
                 Move(_home, buttons[i], narrow ? 48 : 768, (narrow ? 560 : 278) + i * (narrow ? 78 : 74), narrow ? 624 : 416, narrow ? 66 : 62);
 
-            // ---- 练习模式 ----
+            // 练习模式
             for (int i = 0; i < GameConfig.Rounds.Length; i++)
             {
                 string path = "Stage" + (i + 1);
@@ -249,13 +248,13 @@ namespace TowerDefense.UI
                 if (detail != null) AlignDetail(detail.GetComponent<UiText>(), narrow);
             }
 
-            // ---- 音乐盒 ----
+            // 音乐盒
             for (int i = 0; i < _tracks.Length; i++)
                 Move(_musicBox, "Track" + (i + 1), narrow ? 40 : 80, ContentTop + i * (narrow ? 92 : 78), narrow ? 640 : 710, narrow ? 76 : 62);
             Move(_musicBox, "PlayerPlate", narrow ? 176 : 832, narrow ? 656 : ContentTop, 368, 386);
             Move(_musicBox, "PlayerPlate/PlayerMark", 0, 0, 3, 386);
 
-            // ---- 设置 ----
+            // 设置
             foreach (var name in new[] { "MusicVolume", "SfxVolume" })
             {
                 float y = name == "MusicVolume" ? 200 : 330;

@@ -53,7 +53,7 @@ namespace TowerDefense.Actors
         public float Radius => _definition != null ? _definition.Radius : 0.3f;
         public float HealthRatio => _maxHealth > 0f ? _health / _maxHealth : 0f;
 
-        // ---- UI 只读数据 ----
+        // UI 只读数据
         public EnemyDefinition Definition => _definition;
         public float Health => _health;
         public float MaxHealth => _maxHealth;
@@ -106,7 +106,7 @@ namespace TowerDefense.Actors
             var shadowSr = shadow.AddComponent<SpriteRenderer>();
             shadowSr.sortingOrder = WorldArt.LayerEnemyShadow;
 
-            // ---- 朝向组：描边 / 本体 / 芯 / 高光 全部随移动方向旋转 ----
+            // 朝向组：描边 / 本体 / 芯 / 高光 全部随移动方向旋转
             var spin = new GameObject("Spin");
             spin.transform.SetParent(go.transform, false);
 

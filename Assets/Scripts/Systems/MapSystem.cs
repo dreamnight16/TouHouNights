@@ -121,7 +121,7 @@ namespace TowerDefense.Systems
             if (_baseSpin != null) _baseSpin.Rotate(0f, 0f, -18f * Time.deltaTime);
         }
 
-        // ---- 绘制 ----
+        // 绘制
 
         /// <summary>绘制棋盘底、主次网格和取景框。</summary>
         private void BuildBoard(Transform parent)
@@ -349,7 +349,7 @@ namespace TowerDefense.Systems
             }
         }
 
-        // ---- 绘制小工具 ----
+        // 绘制小工具
 
         private static SpriteRenderer Line(Transform parent, string name, float x, float y, float w, float h,
             int order, Color? color = null)
@@ -385,7 +385,7 @@ namespace TowerDefense.Systems
             return sr;
         }
 
-        // ---- 道路格 & BFS 距离场（玩法数据，与绘制无关）----
+        // 道路格 & BFS 距离场（玩法数据，与绘制无关）
 
         private void ComputeRoadCells()
         {

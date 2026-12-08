@@ -130,7 +130,7 @@ namespace TowerDefense.Effects
             }));
         }
 
-        // ---- 内部 ----
+        // 内部
 
         private static void Play(AudioClip clip)
         {
