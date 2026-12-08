@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-labelledby="archTitle archDesc">
   <title id="archTitle">东方阵符录运行时架构与数据流</title>
-  <desc id="archDesc">Unity 启动入口、GameManager、地图与波次系统、前端和战斗界面、DNDL 2.0 token，以及未在本机执行的构建与截图验收链。</desc>
+  <desc id="archDesc">Unity 启动入口、GameManager、地图与波次系统、前端和战斗界面、DNDL 3.0 token，以及未在本机执行的构建与截图验收链。</desc>
   <rect width="1200" height="900" fill="#0B0918"/>
   <g font-family="'Noto Sans SC','Microsoft YaHei','Segoe UI',sans-serif">
     <text x="56" y="62" fill="#F6EEDB" font-size="30" font-weight="700">东方阵符录 / 运行时结构</text>
-    <text x="56" y="92" fill="#9690AA" font-size="14">Unity 6000.5.9f1 · UGUI + TextMeshPro · DNDL 2.0.0 system-dark</text>
+    <text x="56" y="92" fill="#9690AA" font-size="14">Unity 6000.5.9f1 · UGUI + TextMeshPro · DNDL 3.0.0-rc.1 system-dark</text>
     <g transform="translate(876,42)">
       <rect width="268" height="34" fill="none" stroke="#F4EEDC" stroke-opacity=".38"/>
       <text x="134" y="22" fill="#F6EEDB" font-size="13" text-anchor="middle">架构图，不是运行截图</text>
@@ -71,7 +71,7 @@
     <rect x="636" y="500" width="508" height="104" fill="#211A37" stroke="#F4EEDC" stroke-opacity=".17"/>
     <text x="654" y="526" fill="#F6EEDB" font-size="16" font-weight="700">BattleUiTheme / TdTheme</text>
     <text x="654" y="549" fill="#9690AA" font-size="12">兼容层：把旧颜色/字号/间距/动效名映射到 token，不新增第二套值</text>
-    <text x="654" y="570" fill="#9690AA" font-size="12">DndlTokens 固定 2.0.0，system-dark；颜色、字号、间距、边缘、动效均取常量</text>
+    <text x="654" y="570" fill="#9690AA" font-size="12">DndlTokens 固定 3.0.0-rc.1，system-dark；颜色、字号、间距、边缘、动效均取常量</text>
     <text x="654" y="591" fill="#9690AA" font-size="12">图元圆角已从运行时 UI 移除；世界空间血条改为方形</text>
 
     <g stroke="#F4EEDC" stroke-opacity=".38" fill="none">

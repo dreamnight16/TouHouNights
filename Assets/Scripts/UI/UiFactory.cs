@@ -8,7 +8,7 @@ namespace TowerDefense.UI
 {
     /// <summary>
     /// Runtime Canvas, event system, text and base controls. The factory no longer
-    /// owns an acrylic material or a blur texture: DNDL 2.0 surfaces are solid,
+    /// owns an acrylic material or a blur texture: DNDL 3.0 surfaces are solid,
     /// with a 1.5 px border and a hard elevation shadow.
     /// </summary>
     public static class UiFactory
@@ -76,7 +76,7 @@ namespace TowerDefense.UI
 
         /// <summary>
         /// Sharp rectangular panel with a single border. <paramref name="radius"/>
-        /// is kept only for call-site compatibility; DNDL 2.0 does not round it.
+        /// is kept only for call-site compatibility; DNDL 3.0 does not round it.
         /// </summary>
         public static RoundedRectImage CreateVectorPanel(Transform parent, string name, float radius, Color bg, Color border, float borderWidth)
         {

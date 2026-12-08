@@ -18,7 +18,7 @@ namespace TowerDefense.UI
     }
 
     /// <summary>
-    /// Flat fill plus a single border ring drawn in one Graphic mesh. DNDL 2.0
+    /// Flat fill plus a single border ring drawn in one Graphic mesh. DNDL 3.0
     /// forbids gradients, glass and glow rims here: the mesh only understands a
     /// solid body, a 1.5 px border and sharp or cut corners. Corner geometry is
     /// rebuilt with the same inset for the border so the outline stays parallel.
